@@ -3,264 +3,176 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>INNOVA-Q | Gestión Empresarial</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10233f">
+<title>INNOVA-Q | Premium</title>
 <style>
-:root{--bg:#f3f6fb;--nav:#14243b;--blue:#2563eb;--cyan:#0891b2;--ink:#17243a;--muted:#718096;--white:#fff}
+:root{--navy:#10233f;--navy2:#193858;--blue:#2878e8;--cyan:#16b8ce;--bg:#f2f6fc;--white:#fff;--ink:#182b45;--muted:#71839a;--line:#e4ebf4;--green:#159b76;--red:#dc5964;--shadow:0 8px 25px #1733540d}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:var(--nav);color:white;padding:20px}
-header h1{margin:0;font-size:24px;letter-spacing:1px}
-header p{margin:7px 0 0;color:#bdcbe0;font-size:13px}
-nav{display:flex;gap:8px;padding:12px;background:white;overflow-x:auto;position:sticky;top:0;z-index:2;border-bottom:1px solid #ddd}
-nav button{border:0;border-radius:8px;padding:11px 14px;background:#edf2fa;color:#253750;white-space:nowrap;font-weight:bold}
-nav button.active{background:var(--blue);color:white}
-main{padding:17px;max-width:1100px;margin:auto}
-h2{font-size:22px;margin-top:8px}
-h3{font-size:16px}
-.muted{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:18px 0}
-.card{background:white;border-radius:13px;padding:17px;box-shadow:0 2px 10px #17243a0c;margin-bottom:13px}
-.metric{font-size:27px;font-weight:bold;margin:10px 0 3px;color:var(--blue)}
-button{cursor:pointer}
-.primary{background:var(--blue);color:white;border:0;padding:11px 15px;border-radius:8px;font-weight:bold}
-.secondary{background:#eaf0fa;color:#234;border:0;padding:10px 13px;border-radius:8px}
-input,select,textarea{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #d6deea;border-radius:8px;background:white;font:inherit}
-label{font-size:13px;font-weight:bold}
-.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{text-align:left;padding:10px;border-bottom:1px solid #e7edf5}
-th{background:#f0f4fa}
-.bar{height:11px;background:#dce7fa;border-radius:8px;overflow:hidden;margin:6px 0 13px}
-.bar span{display:block;height:100%;background:var(--blue)}
-.tag{display:inline-block;background:#e8f2ff;color:#1854a6;padding:5px 9px;border-radius:20px;font-size:11px}
-.hidden{display:none}
-footer{text-align:center;color:#8995a8;padding:25px;font-size:12px}
+body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#10233f,#193e67);color:white;padding:23px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,#31c5d6,#2878e8);display:grid;place-items:center;font-weight:900;font-size:20px}
+header h1{font-size:23px;margin:0;letter-spacing:1px}
+header p{margin:6px 0 0;color:#c3d5eb;font-size:12px}
+.headerbottom{display:flex;justify-content:space-between;align-items:center;margin-top:19px;gap:10px}
+.status{font-size:11px;background:#ffffff19;border:1px solid #ffffff30;padding:7px 10px;border-radius:20px}
+nav{display:flex;gap:7px;padding:12px 14px;background:white;overflow-x:auto;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+nav button{border:0;background:#f0f4fa;color:#496079;padding:11px 14px;border-radius:9px;white-space:nowrap;font-weight:700;font-size:12px}
+nav button.active{background:var(--blue);color:white;box-shadow:0 4px 12px #2878e844}
+main{max-width:1150px;margin:auto;padding:20px 16px 45px}
+section{display:none}section.active{display:block}
+h2{font-size:23px;margin:4px 0 7px}
+h3{font-size:15px;margin:0 0 14px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px;margin:18px 0}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow);margin-bottom:14px;min-width:0}
+.metric{font-size:29px;font-weight:800;color:var(--blue);margin-top:10px}
+.metriclabel{font-size:12px;color:var(--muted)}
+.metricicon{font-size:20px;float:right}
+.tag{display:inline-block;background:#eaf3ff;color:#2365ba;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:bold}
+.tag.green{background:#e4f7f0;color:#13825f}
+.tag.red{background:#fff0f0;color:#c44b55}
+label{display:block;font-size:12px;font-weight:700;color:#465b75;margin:9px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #dce5f0;border-radius:9px;background:#fbfdff;color:var(--ink);font:inherit;font-size:13px;margin:4px 0 8px}
+textarea{min-height:75px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #b9d8ff;border-color:var(--blue)}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.btn{border:0;border-radius:9px;padding:11px 15px;background:var(--blue);color:white;font-weight:bold;font-size:12px}
+.btn:hover{filter:brightness(.95)}
+.btn.secondary{background:#eaf1fa;color:#315174}
+.btn.dark{background:var(--navy)}
+.btn.danger{background:#fff0f0;color:#bd4652}
+.btn.small{padding:7px 10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.tablewrap{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:12px;min-width:420px}
+th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f3f7fc;color:#50647c}
+.empty{color:var(--muted);font-size:12px;padding:12px 0}
+.bar{height:10px;background:#eaf0f8;border-radius:10px;overflow:hidden;margin:6px 0 13px}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:10px}
+.statrow{display:flex;justify-content:space-between;gap:8px;font-size:12px}
+canvas{width:100%;height:220px;display:block}
+.chartbox{min-height:220px}
+.kpi{font-size:12px;color:var(--muted)}
+.kpi strong{font-size:22px;color:var(--ink);display:block;margin-top:5px}
+.notice{background:#edf6ff;border-left:4px solid var(--blue);padding:12px;border-radius:8px;font-size:12px;line-height:1.6;color:#355477}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+footer{text-align:center;color:#91a0b2;font-size:11px;padding:25px}
+.checkrow{display:flex;align-items:center;gap:9px;font-size:13px;margin:10px 0}
+.checkrow input{width:auto;margin:0}
+.reportgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.report{padding:15px;border:1px solid var(--line);border-radius:12px;background:#fbfdff}
+.report b{display:block;margin-bottom:7px;font-size:13px}
+@media(min-width:750px){header{padding:28px 5%}main{padding:28px}nav{padding-left:max(16px,calc((100% - 1100px)/2))}}
+@media print{nav,header,.no-print,footer{display:none!important}body{background:white}.card{box-shadow:none;break-inside:avoid}section{display:none!important}section.active{display:block!important}main{padding:0}.tablewrap{overflow:visible}}
 </style>
 </head>
 <body>
 <header>
-<h1>INNOVA-Q</h1>
-<p>Sistema integral de calidad, mejora continua y gestión empresarial</p>
+ <div class="brand"><div class="logo">IQ</div><div><h1>INNOVA-Q</h1><p>INTELLIGENT QUALITY & BUSINESS MANAGEMENT</p></div></div>
+ <div class="headerbottom"><span style="font-size:12px;color:#d5e4f5">Sistema integral de gestión empresarial</span><span class="status">● SISTEMA ACTIVO</span></div>
 </header>
 <nav id="nav">
-<button class="active" onclick="show('inicio',this)">Inicio</button>
-<button onclick="show('calidad',this)">Calidad</button>
-<button onclick="show('mejora',this)">Mejora continua</button>
-<button onclick="show('cambio',this)">Gestión del cambio</button>
-<button onclick="show('sostenibilidad',this)">Sostenibilidad</button>
-<button onclick="show('informes',this)">Informes</button>
+ <button class="active" data-page="inicio">⌂ Inicio</button>
+ <button data-page="calidad">◈ Calidad</button>
+ <button data-page="mejora">↗ Mejora continua</button>
+ <button data-page="cambio">⇄ Gestión del cambio</button>
+ <button data-page="sostenibilidad">✓ Sostenibilidad</button>
+ <button data-page="estadistica">▥ Estadística</button>
+ <button data-page="informes">▤ Informes</button>
 </nav>
 <main>
-<section id="inicio">
-<h2>Panel de control</h2>
-<p class="muted">Bienvenido al sistema de gestión empresarial.</p>
-<div class="grid">
-<div class="card"><span class="muted">Reclamos registrados</span><div class="metric" id="mReclamos">0</div></div>
-<div class="card"><span class="muted">Proyectos de mejora</span><div class="metric" id="mProyectos">0</div></div>
-<div class="card"><span class="muted">Ideas Kaizen</span><div class="metric" id="mIdeas">0</div></div>
-<div class="card"><span class="muted">Hallazgos de auditoría</span><div class="metric" id="mAuditorias">0</div></div>
-</div>
-<div class="card">
-<h3>Indicadores de gestión</h3>
-<p class="muted">Avance de los proyectos registrados</p>
-<div id="avance"></div>
-</div>
-<div class="card">
-<h3>Empresa de demostración</h3>
-<p>Industrias del Istmo S.A.</p>
-<p class="muted">Caso académico con datos ficticios. Puedes agregar y modificar tus propios registros.</p>
-<button class="secondary" onclick="demo()">Restaurar datos de demostración</button>
-</div>
+<section id="inicio" class="active">
+ <h2>Panel ejecutivo</h2><p class="sub">Resumen general del desempeño y la gestión organizacional.</p>
+ <div class="grid">
+  <div class="card"><span class="metricicon">◉</span><span class="metriclabel">Reclamos registrados</span><div class="metric" id="mClientes">0</div></div>
+  <div class="card"><span class="metricicon">◈</span><span class="metriclabel">Proyectos de mejora</span><div class="metric" id="mProyectos">0</div></div>
+  <div class="card"><span class="metricicon">✧</span><span class="metriclabel">Ideas Kaizen</span><div class="metric" id="mIdeas">0</div></div>
+  <div class="card"><span class="metricicon">✓</span><span class="metriclabel">Hallazgos registrados</span><div class="metric" id="mAuditorias">0</div></div>
+ </div>
+ <div class="two">
+  <div class="card"><h3>Avance de proyectos</h3><div id="dashAvance"></div></div>
+  <div class="card"><h3>Indicadores de desempeño</h3><div id="dashKpi"></div></div>
+ </div>
+ <div class="card"><h3>Actividad del sistema</h3><div id="actividad" class="empty">Todavía no hay registros.</div></div>
+ <div class="card"><h3>Organización de demostración</h3><b>Industrias del Istmo S.A.</b><p class="sub">Caso académico con datos ficticios. Puedes reemplazarlo con información de tu organización.</p><button class="btn secondary no-print" onclick="demo()">Cargar datos de demostración</button></div>
 </section>
 
-<section id="calidad" class="hidden">
-<h2>A. Gestión de calidad</h2>
-<div class="card">
-<h3>Voz del cliente</h3>
-<form id="fCliente">
-<div class="formgrid">
-<div><label>Tipo de cliente</label><select name="tipo"><option>Externo</option><option>Interno</option></select></div>
-<div><label>Fuente</label><select name="fuente"><option>Reclamo</option><option>Encuesta</option><option>Sugerencia</option></select></div>
-<div><label>Problema</label><select name="problema"><option>Retraso</option><option>Defecto de calidad</option><option>Atención</option><option>Material</option><option>Otro</option></select></div>
-</div>
-<label>Descripción</label><textarea name="descripcion" required></textarea>
-<button class="primary">Registrar</button>
-</form>
-<div id="clientes"></div>
-</div>
-<div class="card"><h3>Análisis de Pareto</h3><p class="muted">Frecuencia de problemas registrados.</p><div id="pareto"></div></div>
-<div class="card">
-<h3>Procedimientos documentados</h3>
-<form id="fProcedimiento">
-<label>Nombre del procedimiento</label><input name="nombre" required>
-<div class="formgrid"><div><label>Responsable</label><input name="responsable" required></div><div><label>Versión</label><input name="version" value="1.0"></div></div>
-<label>Fecha de revisión</label><input type="date" name="fecha">
-<button class="primary">Guardar procedimiento</button>
-</form>
-<div id="procedimientos"></div>
-</div>
-<div class="card"><h3>Herramientas básicas de calidad</h3><p>Las categorías Ishikawa: mano de obra, maquinaria, materiales, método, medio ambiente y medición.</p><p class="muted">Los datos de problemas alimentan el análisis de Pareto. Las herramientas estadísticas avanzadas se incorporarán en las siguientes versiones.</p></div>
+<section id="calidad">
+ <h2>Gestión de calidad</h2><p class="sub">Voz del cliente, documentación y análisis de causas.</p>
+ <div class="card"><h3>Registro de voz del cliente</h3>
+ <form id="fCliente"><div class="formgrid">
+ <div><label>Tipo de cliente</label><select name="tipo"><option>Externo</option><option>Interno</option></select></div>
+ <div><label>Fuente</label><select name="fuente"><option>Reclamo</option><option>Encuesta</option><option>Sugerencia</option></select></div>
+ <div><label>Problema</label><select name="problema"><option>Retraso</option><option>Defecto de calidad</option><option>Atención</option><option>Material</option><option>Otro</option></select></div>
+ </div><label>Descripción</label><textarea name="descripcion" required></textarea><button class="btn">Registrar reclamo</button></form><div id="tClientes"></div></div>
+ <div class="two">
+ <div class="card"><h3>Análisis de Pareto</h3><p class="sub">Frecuencia de problemas registrados.</p><div id="pareto"></div></div>
+ <div class="card"><h3>Documentación de calidad</h3><form id="fProcedimiento"><label>Nombre del procedimiento</label><input name="nombre" required><div class="formgrid"><div><label>Responsable</label><input name="responsable" required></div><div><label>Versión</label><input name="version" value="1.0"></div></div><label>Fecha de revisión</label><input type="date" name="fecha"><button class="btn">Guardar documento</button></form><div id="tProcedimientos"></div></div>
+ </div>
+ <div class="card"><h3>Diagrama de Ishikawa</h3><p class="sub">Registra causas potenciales según las seis categorías de análisis.</p>
+ <form id="fCausa"><div class="formgrid"><div><label>Categoría</label><select name="categoria"><option>Mano de obra</option><option>Maquinaria</option><option>Materiales</option><option>Métodos</option><option>Medio ambiente</option><option>Medición</option></select></div><div><label>Causa identificada</label><input name="causa" required></div></div><label>Problema principal</label><input name="problema" required><button class="btn">Agregar causa</button></form><div id="ishikawa"></div></div>
 </section>
 
-<section id="mejora" class="hidden">
-<h2>B. Mejora continua</h2>
-<div class="card">
-<h3>Proyectos PHVA / DMAIC</h3>
-<form id="fProyecto">
-<label>Nombre del proyecto</label><input name="nombre" required>
-<div class="formgrid">
-<div><label>Metodología</label><select name="metodo"><option>PHVA</option><option>DMAIC</option></select></div>
-<div><label>Fase actual</label><select name="fase"><option>Planificar</option><option>Hacer - piloto</option><option>Verificar</option><option>Actuar</option><option>Definir</option><option>Medir</option><option>Analizar</option><option>Mejorar</option><option>Controlar</option></select></div>
-<div><label>Responsable</label><input name="responsable" required></div>
-<div><label>Meta de avance (%)</label><input name="avance" type="number" min="0" max="100" value="0"></div>
-</div>
-<label>Objetivo</label><textarea name="objetivo"></textarea>
-<button class="primary">Crear proyecto</button>
-</form>
-<div id="proyectos"></div>
-</div>
-<div class="card">
-<h3>Buzón de ideas Kaizen</h3>
-<form id="fIdea">
-<label>Propuesta de mejora</label><textarea name="idea" required></textarea>
-<label>Trabajador que propone</label><input name="autor" required>
-<button class="primary">Enviar propuesta</button>
-</form>
-<div id="ideas"></div>
-</div>
-<div class="card">
-<h3>Lista de verificación 5S</h3>
-<div id="lista5s"></div>
-</div>
+<section id="mejora">
+ <h2>Mejora continua</h2><p class="sub">Metodologías PHVA, DMAIC, Kaizen y organización 5S.</p>
+ <div class="card"><h3>Proyectos de mejora</h3>
+ <form id="fProyecto"><label>Nombre del proyecto</label><input name="nombre" required><div class="formgrid">
+ <div><label>Metodología</label><select name="metodo"><option>PHVA</option><option>DMAIC</option></select></div>
+ <div><label>Fase actual</label><select name="fase"><option>Planificar</option><option>Hacer</option><option>Verificar</option><option>Actuar</option><option>Definir</option><option>Medir</option><option>Analizar</option><option>Mejorar</option><option>Controlar</option></select></div>
+ <div><label>Responsable</label><input name="responsable" required></div><div><label>Avance (%)</label><input name="avance" type="number" min="0" max="100" value="0"></div></div>
+ <label>Objetivo del proyecto</label><textarea name="objetivo"></textarea><button class="btn">Crear proyecto</button></form><div id="tProyectos"></div></div>
+ <div class="card"><h3>Buzón de ideas Kaizen</h3><form id="fIdea"><label>Propuesta</label><textarea name="idea" required></textarea><label>Autor</label><input name="autor" required><button class="btn">Registrar idea</button></form><div id="tIdeas"></div></div>
+ <div class="card"><h3>Lista de verificación 5S</h3><div id="lista5s"></div><div id="resultado5s" class="notice"></div></div>
 </section>
 
-<section id="cambio" class="hidden">
-<h2>C. Gestión del cambio</h2>
-<div class="card">
-<h3>Implementación del cambio</h3>
-<form id="fCambio">
-<label>Nombre del proyecto de cambio</label><input name="nombre" required>
-<label>Fase</label><select name="fase"><option>Diagnóstico</option><option>Diseño</option><option>Validación</option><option>Implementación</option><option>Seguimiento</option></select>
-<div class="formgrid"><div><label>Responsable</label><input name="responsable"></div><div><label>Fecha</label><input name="fecha" type="date"></div></div>
-<label>Tarea</label><textarea name="tarea"></textarea>
-<button class="primary">Registrar fase</button>
-</form>
-<div id="cambios"></div>
-</div>
-<div class="card">
-<h3>Mapa de partes interesadas</h3>
-<form id="fInteresado">
-<label>Grupo interesado</label><select name="grupo"><option>Trabajadores</option><option>Supervisores</option><option>Mantenimiento</option><option>Calidad</option><option>Clientes internos</option><option>Dirección</option></select>
-<label>Nivel de apoyo o resistencia</label><select name="nivel"><option>Apoyo alto</option><option>Apoyo medio</option><option>Neutral</option><option>Resistencia media</option><option>Resistencia alta</option></select>
-<label>Plan de comunicación</label><input name="comunicacion" required>
-<button class="primary">Agregar interesado</button>
-</form>
-<div id="interesados"></div>
-</div>
+<section id="cambio">
+ <h2>Gestión del cambio</h2><p class="sub">Planificación, implementación y participación de las partes interesadas.</p>
+ <div class="card"><h3>Plan de implementación</h3><form id="fCambio"><label>Nombre del proyecto</label><input name="nombre" required><div class="formgrid"><div><label>Fase</label><select name="fase"><option>Diagnóstico</option><option>Diseño</option><option>Validación</option><option>Implementación</option><option>Seguimiento</option></select></div><div><label>Responsable</label><input name="responsable"></div><div><label>Fecha</label><input type="date" name="fecha"></div></div><label>Actividad</label><textarea name="tarea"></textarea><button class="btn">Registrar fase</button></form><div id="tCambios"></div></div>
+ <div class="card"><h3>Mapa de partes interesadas</h3><form id="fInteresado"><div class="formgrid"><div><label>Grupo</label><select name="grupo"><option>Trabajadores</option><option>Supervisores</option><option>Mantenimiento</option><option>Calidad</option><option>Clientes</option><option>Dirección</option><option>Proveedores</option></select></div><div><label>Nivel de apoyo o resistencia</label><select name="nivel"><option>Apoyo alto</option><option>Apoyo medio</option><option>Neutral</option><option>Resistencia media</option><option>Resistencia alta</option></select></div></div><label>Plan de comunicación</label><input name="comunicacion" required><button class="btn">Agregar interesado</button></form><div id="tInteresados"></div></div>
 </section>
 
-<section id="sostenibilidad" class="hidden">
-<h2>D. Sostenibilidad de las mejoras</h2>
-<div class="card">
-<h3>Métodos estandarizados</h3>
-<form id="fMetodo">
-<label>Nombre del método</label><input name="nombre" required>
-<label>Secuencia de pasos</label><textarea name="pasos" required></textarea>
-<div class="formgrid"><div><label>Tiempo estándar</label><input name="tiempo"></div><div><label>Responsable</label><input name="responsable"></div></div>
-<label>Seguridad y criterios de calidad</label><textarea name="seguridad"></textarea>
-<button class="primary">Guardar estándar</button>
-</form>
-<div id="metodos"></div>
-</div>
-<div class="card">
-<h3>Auditorías y hallazgos</h3>
-<form id="fAuditoria">
-<label>Descripción del hallazgo</label><textarea name="descripcion" required></textarea>
-<label>Clasificación</label><select name="tipo"><option>Desempeño del trabajador</option><option>Limitación del método</option></select>
-<label>Acción correctiva y responsable</label><input name="accion" required>
-<button class="primary">Registrar hallazgo</button>
-</form>
-<div id="auditorias"></div>
-</div>
-<div class="card">
-<h3>Indicadores KPI</h3>
-<form id="fKpi">
-<label>Nombre del indicador</label><input name="nombre" required>
-<div class="formgrid"><div><label>Valor actual</label><input name="valor" type="number" step="any" required></div><div><label>Meta</label><input name="meta" type="number" step="any" required></div></div>
-<button class="primary">Agregar indicador</button>
-</form>
-<div id="kpis"></div>
-</div>
+<section id="sostenibilidad">
+ <h2>Sostenibilidad de las mejoras</h2><p class="sub">Estandarización, auditorías y seguimiento de indicadores.</p>
+ <div class="card"><h3>Procedimientos estandarizados</h3><form id="fMetodo"><label>Nombre del método</label><input name="nombre" required><label>Secuencia de pasos</label><textarea name="pasos" required></textarea><div class="formgrid"><div><label>Tiempo estándar</label><input name="tiempo"></div><div><label>Responsable</label><input name="responsable"></div></div><label>Seguridad y criterios de calidad</label><textarea name="seguridad"></textarea><button class="btn">Guardar estándar</button></form><div id="tMetodos"></div></div>
+ <div class="card"><h3>Auditorías y hallazgos</h3><form id="fAuditoria"><label>Descripción del hallazgo</label><textarea name="descripcion" required></textarea><div class="formgrid"><div><label>Clasificación</label><select name="tipo"><option>Desempeño del trabajador</option><option>Limitación del método</option><option>No conformidad</option><option>Oportunidad de mejora</option></select></div><div><label>Responsable de acción</label><input name="accion" required></div></div><button class="btn">Registrar hallazgo</button></form><div id="tAuditorias"></div></div>
+ <div class="card"><h3>Indicadores KPI</h3><form id="fKpi"><label>Nombre del indicador</label><input name="nombre" required><div class="formgrid"><div><label>Valor actual</label><input name="valor" type="number" step="any" required></div><div><label>Meta</label><input name="meta" type="number" step="any" required></div></div><label>Unidad de medida</label><input name="unidad" placeholder="%, unidades, días..."><button class="btn">Agregar indicador</button></form><div id="tKpis"></div></div>
 </section>
 
-<section id="informes" class="hidden">
-<h2>Informes y documentación</h2>
-<div class="card">
-<p>Genera un documento con los datos registrados en el sistema. Puedes guardarlo como PDF desde la opción de impresión del navegador.</p>
-<div id="resumen"></div>
-<button class="primary" onclick="informe()">Generar informe PDF</button>
-</div>
-<div class="card">
-<h3>Manual de usuario</h3>
-<p>1. Accede al módulo correspondiente desde el menú superior.</p>
-<p>2. Completa los formularios y pulsa Registrar.</p>
-<p>3. Consulta los indicadores del panel principal.</p>
-<p>4. En Informes, genera un documento y selecciona Guardar como PDF.</p>
-<p>5. Los datos se almacenan localmente en el navegador del dispositivo.</p>
-</div>
+<section id="estadistica">
+ <h2>Control estadístico de calidad</h2><p class="sub">Análisis de mediciones, capacidad del proceso e indicadores de variación.</p>
+ <div class="card"><h3>Parámetros del proceso</h3><div class="formgrid"><div><label>Límite superior de especificación (LSE)</label><input id="lse" type="number" step="any" value="10"></div><div><label>Límite inferior de especificación (LIE)</label><input id="lie" type="number" step="any" value="0"></div><div><label>Objetivo nominal</label><input id="nominal" type="number" step="any" value="5"></div></div>
+ <label>Mediciones del proceso (separadas por coma)</label><textarea id="mediciones" placeholder="Ejemplo: 4.8, 5.1, 5.0, 4.9, 5.2, 5.1, 4.7, 5.0">4.8,5.1,5.0,4.9,5.2,5.1,4.7,5.0</textarea>
+ <button class="btn" onclick="calcularCapacidad()">Calcular capacidad</button>
+ <div class="grid" id="capacidad"></div><div id="capacidadAviso" class="notice"></div></div>
+ <div class="card"><h3>Gráfico de mediciones</h3><canvas id="graficoMediciones" width="700" height="240"></canvas><p class="sub">Gráfico descriptivo de los valores ingresados, con límites de especificación.</p></div>
+ <div class="card"><h3>Registro de mediciones</h3><form id="fMedicion"><div class="formgrid"><div><label>Valor medido</label><input name="valor" type="number" step="any" required></div><div><label>Fecha</label><input name="fecha" type="date"></div><div><label>Responsable</label><input name="responsable"></div></div><button class="btn">Guardar medición</button></form><div id="tMediciones"></div></div>
+</section>
+
+<section id="informes">
+ <h2>Centro de informes</h2><p class="sub">Generación de documentos imprimibles y exportables a PDF.</p>
+ <div class="card"><h3>Seis informes de gestión</h3><p class="sub">Selecciona el informe que necesitas. Al abrir la impresión, elige «Guardar como PDF».</p><div class="reportgrid">
+ <div class="report"><b>01 · Informe ejecutivo</b><p class="sub">Resumen de todos los módulos y KPI.</p><button class="btn small" onclick="informe('ejecutivo')">Generar PDF</button></div>
+ <div class="report"><b>02 · Informe de calidad</b><p class="sub">Reclamos, Pareto, Ishikawa y procedimientos.</p><button class="btn small" onclick="informe('calidad')">Generar PDF</button></div>
+ <div class="report"><b>03 · Mejora continua</b><p class="sub">Proyectos, PHVA, DMAIC y Kaizen.</p><button class="btn small" onclick="informe('mejora')">Generar PDF</button></div>
+ <div class="report"><b>04 · Gestión del cambio</b><p class="sub">Fases y partes interesadas.</p><button class="btn small" onclick="informe('cambio')">Generar PDF</button></div>
+ <div class="report"><b>05 · Sostenibilidad</b><p class="sub">Auditorías, estándares y KPI.</p><button class="btn small" onclick="informe('sostenibilidad')">Generar PDF</button></div>
+ <div class="report"><b>06 · Control estadístico</b><p class="sub">Mediciones y capacidad del proceso.</p><button class="btn small" onclick="informe('estadistica')">Generar PDF</button></div>
+ </div></div>
+ <div class="card"><h3>Manual de usuario</h3><p class="sub">Guía rápida de utilización de INNOVA-Q.</p><ol style="font-size:13px;line-height:1.9"><li>Accede a cada módulo desde el menú superior.</li><li>Completa los formularios y registra la información.</li><li>Consulta el panel ejecutivo para observar los resultados.</li><li>En control estadístico introduce los límites y mediciones para calcular Cp y Cpk.</li><li>En informes selecciona el documento que deseas generar.</li><li>En la ventana de impresión elige guardar como PDF.</li><li>Los datos se almacenan en el navegador del dispositivo.</li></ol><button class="btn" onclick="informe('manual')">Imprimir manual</button></div>
+ <div class="card"><h3>Respaldo de información</h3><p class="sub">Descarga una copia de tus registros para conservarlos.</p><div class="actions"><button class="btn secondary" onclick="exportarDatos()">Exportar respaldo JSON</button><label class="btn secondary" style="display:inline-block;cursor:pointer">Importar respaldo<input type="file" accept=".json,application/json" hidden onchange="importarDatos(event)"></label></div><p class="sub">Guarda el respaldo en un lugar seguro. La aplicación almacena sus datos en el navegador, no en una base de datos compartida.</p></div>
 </section>
 </main>
-<footer>INNOVA-Q · Sistema académico de gestión empresarial · Versión 1.0</footer>
+<footer>INNOVA-Q PREMIUM · Sistema académico de gestión empresarial · Versión 2.0</footer>
 <script>
-const keys=['clientes','procedimientos','proyectos','ideas','cambios','interesados','metodos','auditorias','kpis'];
+const keys=['clientes','procedimientos','proyectos','ideas','cambios','interesados','metodos','auditorias','kpis','causas','mediciones'];
 let db={};
 function load(){keys.forEach(k=>{try{db[k]=JSON.parse(localStorage.getItem('iq_'+k))||[]}catch(e){db[k]=[]}});render()}
 function save(k){localStorage.setItem('iq_'+k,JSON.stringify(db[k]));render()}
-function add(form,key){document.getElementById(form).addEventListener('submit',e=>{e.preventDefault();let o=Object.fromEntries(new FormData(e.target).entries());db[key].push(o);save(key);e.target.reset()})}
-function show(id,b){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active')}
-function list(key,id,fields){document.getElementById(id).innerHTML=db[key].length?'<h3>Registros ('+db[key].length+')</h3><table><tr>'+fields.map(f=>'<th>'+f[1]+'</th>').join('')+'</tr>'+db[key].map(o=>'<tr>'+fields.map(f=>'<td>'+esc(o[f[0]]||'—')+'</td>').join('')+'</tr>').join('')+'</table>':'<p class="muted">Todavía no hay registros.</p>'}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){
-document.getElementById('mReclamos').textContent=db.clientes.length;
-document.getElementById('mProyectos').textContent=db.proyectos.length;
-document.getElementById('mIdeas').textContent=db.ideas.length;
-document.getElementById('mAuditorias').textContent=db.auditorias.length;
-list('clientes','clientes',[['tipo','Cliente'],['fuente','Fuente'],['problema','Problema'],['descripcion','Descripción']]);
-list('procedimientos','procedimientos',[['nombre','Procedimiento'],['responsable','Responsable'],['version','Versión'],['fecha','Revisión']]);
-list('proyectos','proyectos',[['nombre','Proyecto'],['metodo','Método'],['fase','Fase'],['responsable','Responsable'],['avance','Avance %']]);
-list('ideas','ideas',[['idea','Propuesta'],['autor','Autor']]);
-list('cambios','cambios',[['nombre','Proyecto'],['fase','Fase'],['responsable','Responsable'],['fecha','Fecha'],['tarea','Tarea']]);
-list('interesados','interesados',[['grupo','Grupo'],['nivel','Nivel'],['comunicacion','Comunicación']]);
-list('metodos','metodos',[['nombre','Método'],['pasos','Pasos'],['tiempo','Tiempo'],['responsable','Responsable']]);
-list('auditorias','auditorias',[['descripcion','Hallazgo'],['tipo','Clasificación'],['accion','Acción']]);
-list('kpis','kpis',[['nombre','Indicador'],['valor','Actual'],['meta','Meta']]);
-let p=db.proyectos.map(x=>Number(x.avance)||0);
-document.getElementById('avance').innerHTML=p.length?p.map((v,i)=>'<p>'+esc(db.proyectos[i].nombre)+' · '+v+'%</p><div class="bar"><span style="width:'+Math.min(100,v)+'%"></span></div>').join(''):'<p class="muted">Agrega proyectos para visualizar su avance.</p>';
-let counts={};db.clientes.forEach(x=>counts[x.problema]=(counts[x.problema]||0)+1);
-let max=Math.max(1,...Object.values(counts));
-document.getElementById('pareto').innerHTML=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<p>'+esc(k)+' · '+v+'</p><div class="bar"><span style="width:'+(v/max*100)+'%"></span></div>').join('')||'<p class="muted">Registra reclamos para generar el análisis.</p>';
-document.getElementById('lista5s').innerHTML=['Clasificación','Orden','Limpieza','Estandarización','Disciplina'].map(x=>'<label><input type="checkbox" style="width:auto"> '+x+'</label><br>').join('');
-document.getElementById('kpis').innerHTML+=db.kpis.length?'':'';
-document.getElementById('resumen').innerHTML='<p>Calidad: '+db.clientes.length+' registros · Proyectos: '+db.proyectos.length+' · Ideas: '+db.ideas.length+' · Auditorías: '+db.auditorias.length+'</p>';
-}
-function informe(){
-let w=window.open('','_blank');if(!w){alert('Permite ventanas emergentes para generar el informe.');return}
-w.document.write('<html><head><title>Informe INNOVA-Q</title><style>body{font-family:Arial;padding:30px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #aaa;padding:7px;text-align:left}h1{color:#174ea6}</style></head><body><h1>INNOVA-Q</h1><h2>Informe general de gestión</h2><p>Empresa: Industrias del Istmo S.A. · Fecha: '+new Date().toLocaleDateString()+'</p>');
-keys.forEach(k=>{w.document.write('<h2>'+k.toUpperCase()+'</h2><p>Registros: '+db[k].length+'</p><table>');db[k].forEach(o=>{w.document.write('<tr>'+Object.entries(o).map(([a,b])=>'<td><b>'+esc(a)+':</b> '+esc(b)+'</td>').join('')+'</tr>')});w.document.write('</table>')});
-w.document.write('</body></html>');w.document.close();w.print()
-}
-function demo(){
-if(!confirm('¿Restaurar los datos de demostración? Se reemplazarán los registros actuales.'))return;
-db.clientes=[{tipo:'Externo',fuente:'Reclamo',problema:'Retraso',descripcion:'Entrega fuera del tiempo acordado'},{tipo:'Interno',fuente:'Encuesta',problema:'Defecto de calidad',descripcion:'Producto con defecto de acabado'},{tipo:'Externo',fuente:'Reclamo',problema:'Retraso',descripcion:'Demora en despacho'},{tipo:'Interno',fuente:'Sugerencia',problema:'Material',descripcion:'Mejorar almacenamiento'}];
-db.proyectos=[{nombre:'Reducción de retrasos',metodo:'PHVA',fase:'Hacer - piloto',responsable:'Jefe de operaciones',avance:'45',objetivo:'Reducir tiempo de entrega'}];
-db.ideas=[{idea:'Organizar materiales por frecuencia de uso',autor:'Equipo de almacén'}];
-db.auditorias=[{descripcion:'Falta de señalización',tipo:'Limitación del método',accion:'Instalar señalización · Supervisor'}];
-keys.forEach(k=>localStorage.setItem('iq_'+k,JSON.stringify(db[k])));render()
-}
-add('fCliente','clientes');add('fProcedimiento','procedimientos');add('fProyecto','proyectos');add('fIdea','ideas');add('fCambio','cambios');add('fInteresado','interesados');add('fMetodo','metodos');add('fAuditoria','auditorias');add('fKpi','kpis');
-load();
-</script>
-</body>
-  </html>
-
+function add(form,key){document.getElementById(form).addEventListener('submit',e=>{e.preventDefault();let o=Object.fromEntries(new FormData(e.target).entries());o.fechaRegistro=new Date().toLocaleDateString('es-PA');db[key].push(o);save(key);e.target.reset();toast('Registro guardado correctamente')})}
+function toast(t){let n=document.getElementById('toast');if(!n){n=document.createElement('div');n.id='toast';n.style='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#10233f;color:white;padding:12px 18px;border-radius:10px;z-index:20;font-size:12px';document.body.appendChild(n)}n.textContent=t;n.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>n.style.display='none',2300)}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('main section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.page).classList.add('active');if(b.dataset.page==='estadistica')calcularCapacidad()}));
+function esc(s){return String(s??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function tab
