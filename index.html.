@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081629">
+<title>INNOVA-Q | Gestión integral</title>
+<style>
+:root{--bg:#081629;--panel:#10243d;--panel2:#142d4b;--line:#29435f;--txt:#eef6ff;--muted:#a9bfd5;--cyan:#36d5e8;--blue:#4388ff;--green:#43d6a0;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#061120,#0c2038);color:var(--txt);font:15px/1.5 system-ui,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:#071629;border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}.brand{display:flex;align-items:center;gap:10px;padding:4px 7px 22px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#061426;font-weight:900;font-size:21px}.brand b{font-size:19px;letter-spacing:.5px}.brand small{display:block;color:var(--muted)}.nav-label{font-size:11px;color:#7892ad;text-transform:uppercase;letter-spacing:1.3px;padding:10px}.nav button{display:block;width:100%;text-align:left;border:0;background:transparent;color:#c9d8e8;padding:11px 12px;border-radius:10px;margin:3px 0}.nav button:hover,.nav button.active{background:#163653;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--cyan)}.main{padding:26px clamp(15px,3vw,40px) 45px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}.eyebrow{color:var(--cyan);font-size:12px;text-transform:uppercase;letter-spacing:1.5px}.top h1{margin:3px 0;font-size:clamp(24px,4vw,34px)}.top p{margin:0;color:var(--muted)}.actions,.form-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{background:#17324f;border:1px solid var(--line);color:var(--txt);padding:9px 13px;border-radius:10px}.btn.primary{background:linear-gradient(100deg,#27c6da,#4388ff);border:0;color:#041526;font-weight:750}.btn.danger{color:#ffb6c1;border-color:#784456}.content-section{display:none}.content-section.active{display:block}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#142c49,#0e2139);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}.stat{font-size:30px;font-weight:800;margin:5px 0}.muted{color:var(--muted)}.section-head{margin:0 0 16px}.section-head h2{margin:0;font-size:23px}.section-head p{margin:3px 0;color:var(--muted)}.card h3{font-size:16px;margin:0 0 12px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#b8cce0}.field input,.field select,.field textarea{background:#081a2e;color:var(--txt);border:1px solid #36516f;border-radius:9px;padding:10px;width:100%;min-width:0}.field textarea{min-height:75px;resize:vertical}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:520px}th,td{text-align:left;padding:9px;border-bottom:1px solid #29415c;font-size:13px}th{color:#9fb7d0}.empty{text-align:center;color:var(--muted);padding:18px}.notice{border-left:3px solid var(--cyan);background:#102b45;padding:10px 12px;border-radius:7px;color:#c9dced;font-size:13px}.pill{font-size:11px;border-radius:30px;padding:3px 8px;background:#17445b;color:#9aeefa}.bar{height:8px;background:#263c57;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue))}.footer{font-size:11px;color:#7892ad;margin:22px 8px}.hidden{display:none!important}
+@media(max-width:850px){.app{grid-template-columns:1fr}.side{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:12px}.brand{padding:2px 6px 12px}.nav{display:flex;gap:4px;overflow-x:auto}.nav button{white-space:nowrap;width:auto;flex:none;padding:9px 11px}.nav-label{display:none}.main{padding:18px 13px 35px}.top{align-items:flex-start;flex-direction:column}.s3,.s4,.s5,.s6,.s7,.s8{grid-column:span 12}.form-grid{grid-template-columns:1fr}}
+@media print{.side,.actions,.form-actions button{display:none!important}.app{display:block}.main{padding:0}.content-section{display:block!important}.card{break-inside:avoid;background:white;color:#111;border:1px solid #bbb}.muted,.section-head p{color:#444}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand"><div class="logo">Q</div><div><b>INNOVA-Q</b><small>Gestión integral de calidad</small></div></div>
+ <div class="nav-label">Menú principal</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-page="inicio">⌂ Inicio</button>
+  <button data-page="calidad">◇ Calidad</button>
+  <button data-page="mejora">↗ Mejora continua</button>
+  <button data-page="cambio">⇄ Gestión del cambio</button>
+  <button data-page="sostenibilidad">♧ Sostenibilidad</button>
+  <button data-page="estadistica">▥ Estadística</button>
+  <button data-page="informes">▤ Informes</button>
+ </nav>
+ <div class="footer">INNOVA-Q · Edición Premium<br>Los registros se guardan en este navegador.</div>
+</aside>
+<main class="main">
+<header class="top"><div><div class="eyebrow">Plataforma de gestión</div><h1 id="pageTitle">Panel de control</h1><p>Organiza, mide y mejora tus procesos.</p></div><div class="actions"><button class="btn" id="backupBtn">↓ Copia JSON</button><button class="btn primary" onclick="window.print()">Imprimir / PDF</button></div></header>
+
+<section class="content-section active" id="inicio">
+ <div class="grid">
+  <div class="card s3"><div class="muted">Incidencias de calidad</div><div class="stat" id="statQuality">0</div><small class="muted">Registros</small></div>
+  <div class="card s3"><div class="muted">Proyectos de mejora</div><div class="stat" id="statProjects">0</div><small class="muted">Iniciativas</small></div>
+  <div class="card s3"><div class="muted">Cambios registrados</div><div class="stat" id="statChanges">0</div><small class="muted">Solicitudes</small></div>
+  <div class="card s3"><div class="muted">Indicadores</div><div class="stat" id="statKpis">0</div><small class="muted">Mediciones</small></div>
+  <div class="card s7"><h3>Actividad reciente</h3><div id="recent" class="empty">Todavía no hay registros.</div></div>
+  <div class="card s5"><h3>Accesos rápidos</h3><div class="form-actions"><button class="btn primary" data-go="calidad">+ Incidencia</button><button class="btn" data-go="mejora">+ Proyecto</button><button class="btn" data-go="estadistica">Estadística</button></div><p class="notice">Los datos son locales: usa Copia JSON para respaldarlos antes de cambiar de dispositivo o navegador.</p></div>
+ </div>
+</section>
+
+<section class="content-section" id="calidad">
+ <div class="section-head"><h2>Gestión de calidad</h2><p>Registra incidencias, no conformidades y acciones correctivas.</p></div>
+ <div class="grid">
+  <div class="card s5"><h3>Nueva incidencia</h3><form id="qualityForm"><div class="form-grid">
+   <div class="field"><label>Fecha</label><input name="fecha" type="date" required></div><div class="field"><label>Área</label><input name="area" placeholder="Producción, servicio..." required></div>
+   <div class="field full"><label>Descripción</label><textarea name="descripcion" required></textarea></div>
+   <div class="field"><label>Severidad</label><select name="severidad"><option>Leve</option><option>Moderada</option><option>Alta</option><option>Crítica</option></select></div>
+   <div class="field"><label>Estado</label><select name="estado"><option>Abierta</option><option>En análisis</option><option>En acción</option><option>Cerrada</option></select></div>
+   <div class="field full"><label>Acción / responsable</label><input name="accion" placeholder="Acción correctiva y responsable"></div>
+  </div><div class="form-actions"><button class="btn primary">Guardar incidencia</button></div></form></div>
+  <div class="card s7"><h3>Registro de incidencias</h3><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Área</th><th>Descripción</th><th>Severidad</th><th>Estado</th><th></th></tr></thead><tbody id="qualityRows"></tbody></table></div></div>
+  <div class="card s12"><h3>Herramientas de análisis</h3><p class="muted">5 porqués: pregunta por qué ocurrió el problema varias veces hasta acercarte a la causa raíz. Ishikawa: organiza causas posibles en personas, métodos, equipos, materiales, medición y entorno.</p></div>
+ </div>
+</section>
+
+<section class="content-section" id="mejora">
+ <div class="section-head"><h2>Mejora continua</h2><p>Gestiona proyectos PHVA, DMAIC e ideas Kaizen.</p></div>
+ <div class="grid">
+  <div class="card s5"><h3>Nuevo proyecto</h3><form id="projectForm"><div class="form-grid">
+   <div class="field full"><label>Nombre del proyecto</label><input name="nombre" required></div>
+   <div class="field"><label>Metodología</label><select name="metodo"><option>PHVA</option><option>DMAIC</option><option>Kaizen</option><option>5S</option></select></div>
+   <div class="field"><label>Responsable</label><input name="responsable"></div>
+   <div class="field"><label>Fecha de inicio</label><input name="fecha" type="date"></div>
+   <div class="field"><label>Estado</label><select name="estado"><option>Planificación</option><option>En ejecución</option><option>En revisión</option><option>Completado</option></select></div>
+   <div class="field full"><label>Objetivo</label><textarea name="objetivo"></textarea></div>
+  </div><div class="form-actions"><button class="btn primary">Guardar proyecto</button></div></form></div>
+  <div class="card s7"><h3>Proyectos registrados</h3><div class="table-wrap"><table><thead><tr><th>Proyecto</th><th>Método</th><th>Responsable</th><th>Estado</th><th></th></tr></thead><tbody id="projectRows"></tbody></table></div></div>
+  <div class="card s12"><h3>Ciclo PHVA</h3><div class="grid"><div class="card s3"><b>Planificar</b><p class="muted">Definir problema, meta y plan.</p></div><div class="card s3"><b>Hacer</b><p class="muted">Implementar la solución.</p></div><div class="card s3"><b>Verificar</b><p class="muted">Medir resultados frente a la meta.</p></div><div class="card s3"><b>Actuar</b><p class="muted">Estandarizar o ajustar.</p></div></div></div>
+ </div>
+</section>
+
+<section class="content-section" id="cambio">
+ <div class="section-head"><h2>Gestión del cambio</h2><p>Registra solicitudes y acompaña su implementación.</p></div>
+ <div class="grid">
+  <div class="card s5"><h3>Nueva solicitud de cambio</h3><form id="changeForm"><div class="form-grid">
+   <div class="field full"><label>Cambio propuesto</label><input name="cambio" required></div>
+   <div class="field"><label>Área impactada</label><input name="area"></div><div class="field"><label>Responsable</label><input name="responsable"></div>
+   <div class="field"><label>Prioridad</label><select name="prioridad"><option>Baja</option><option>Media</option><option>Alta</option></select></div>
+   <div class="field"><label>Estado</label><select name="estado"><option>Propuesto</option><option>Evaluación</option><option>Aprobado</option><option>Implementación</option><option>Cerrado</option></select></div>
+   <div class="field full"><label>Impacto / comunicación requerida</label><textarea name="impacto"></textarea></div>
+  </div><div class="form-actions"><button class="btn primary">Guardar cambio</button></div></form></div>
+  <div class="card s7"><h3>Seguimiento de cambios</h3><div class="table-wrap"><table><thead><tr><th>Cambio</th><th>Área</th><th>Responsable</th><th>Prioridad</th><th>Estado</th><th></th></tr></thead><tbody id="changeRows"></tbody></table></div></div>
+ </div>
+</section>
+
+<section class="content-section" id="sostenibilidad">
+ <div class="section-head"><h2>Sostenibilidad</h2><p>Controla iniciativas y métricas ambientales, sociales y de gestión.</p></div>
+ <div class="grid">
+  <div class="card s5"><h3>Registrar indicador</h3><form id="sustainForm"><div class="form-grid">
+   <div class="field"><label>Dimensión</label><select name="dimension"><option>Ambiental</option><option>Social</option><option>Gobernanza</option></select></div>
+   <div class="field"><label>Indicador</label><input name="indicador" placeholder="Consumo de energía" required></div>
+   <div class="field"><label>Valor</label><input name="valor" type="number" step="any" required></div>
+   <div class="field"><label>Unidad</label><input name="unidad" placeholder="kWh, %, kg..." required></div>
+   <div class="field full"><label>Periodo / nota</label><input name="periodo" placeholder="Ej. Noviembre 2026"></div>
+  </div><div class="form-actions"><button class="btn primary">Guardar indicador</button></div></form></div>
+  <div class="card s7"><h3>Indicadores registrados</h3><div class="table-wrap"><table><thead><tr><th>Dimensión</th><th>Indicador</th><th>Valor</th><th>Unidad</th><th>Periodo</th><th></th></tr></thead><tbody id="sustainRows"></tbody></table></div></div>
+ </div>
+</section>
+
+<section class="content-section" id="estadistica">
+ <div class="section-head"><h2>Estadística de procesos</h2><p>Calcula estadísticas descriptivas y una estimación de capacidad del proceso.</p></div>
+ <div class="grid">
+  <div class="card s5"><h3>Datos de medición</h3><form id="statsForm"><div class="form-grid">
+   <div class="field full"><label>Mediciones (separadas por coma o espacio)</label><textarea name="values" required placeholder="Ej. 10.1, 10.2, 9.9, 10.0, 10.1"></textarea></div>
+   <div class="field"><label>Límite superior (LSE)</label><input name="usl" type="number" step="any"></div>
+   <div class="field"><label>Límite inferior (LIE)</label><input name="lsl" type="number" step="any"></div>
+  </div><div class="form-actions"><button class="btn primary">Calcular</button></div></form><p class="notice">Cp/Cpk son estimaciones preliminares. Interprétalos solo si el proceso es estable y los datos son representativos.</p></div>
+  <div class="card s7"><h3>Resultados</h3><div id="statsResult" class="empty">Introduce mediciones para calcular.</div></div>
+ </div>
+</section>
+
+<section class="content-section" id="informes">
+ <div class="section-head"><h2>Informes y respaldo</h2><p>Consulta un resumen, imprime o exporta tus registros.</p></div>
+ <div class="grid">
+  <div class="card s6"><h3>Resumen de gestión</h3><div id="reportSummary"></div><div class="form-actions"><button class="btn primary" onclick="window.print()">Imprimir informe / Guardar PDF</button></div></div>
+  <div class="card s6"><h3>Respaldo de datos</h3><p class="muted">Descarga un archivo JSON para conservar tus registros o importarlo en otro navegador.</p><div class="form-actions"><button class="btn primary" id="downloadBackup">Descargar copia JSON</button><label class="btn">Importar JSON<input id="importBackup" type="file" accept="application/json" hidden></label></div><p class="notice">Importar una copia reemplaza los datos actuales de este navegador.</p></div>
+  <div class="card s12"><h3>Eliminar todos los datos</h3><p class="muted">Esta acción borra los registros locales de INNOVA-Q en este navegador.</p><button class="btn danger" id="clearData">Borrar registros locales</button></div>
+ </div>
+</section>
+<div class="footer">INNOVA-Q · Herramienta de apoyo para gestión. Verifica los criterios técnicos y normativos aplicables a tu organización.</div>
+</main></div>
+<script>
+'use strict';
+const KEY='innovaq_premium_v2';
+const emptyDB=()=>({quality:[],projects:[],changes:[],sustainability:[]});
+let db=loadDB();
+function loadDB(){try{return {...emptyDB(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return emptyDB()}}
+function saveDB(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(id){const section=document.getElementById(id);if(!section)return;document.querySelectorAll('.content-section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const names={inicio:'Panel de control',calidad:'Gestión de calidad',mejora:'Mejora continua',cambio:'Gestión del cambio',sostenibilidad:'Sostenibilidad',estadistica:'Estadística',informes:'Informes'};document.getElementById('pageTitle').textContent=names[id]||'INNOVA-Q';window.scrollTo({top:0,behavior:'smooth'})}
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+function bindForm(id,key){document.getElementById(id).addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.currentTarget).entries());db[key].unshift({...data,created:new Date().toISOString()});e.currentTarget.reset();saveDB();alert('Registro guardado correctamente.')})}
+bindForm('qualityForm','quality');bindForm('projectForm','projects');bindForm('changeForm','changes');bindForm('sustainForm','sustainability');
+function tableRows(id,rows,cols,key){const body=document.getElementById(id);body.innerHTML=rows.length?rows.map((r,i)=>'<tr>'+cols.map(c=>'<td>'+esc(r[c]||'—')+'</td>').join('')+'<td><button class="btn danger" data-delete="'+key+'" data-index="'+i+'">Eliminar</button></td></tr>').join(''):'<tr><td colspan="'+(cols.length+1)+'" class="empty">Sin registros todavía.</td></tr>'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(!b)return;const k=b.dataset.delete,i=Number(b.dataset.index);if(confirm('¿Eliminar este registro?')){db[k].splice(i,1);saveDB()}});
+function renderAll(){
+ tableRows('qualityRows',db.quality,['fecha','area','descripcion','severidad','estado'],'quality');
+ tableRows('projectRows',db.projects,['nombre','metodo','responsable','estado'],'projects');
+ tableRows('changeRows',db.changes,['cambio','area','responsable','prioridad','estado'],'changes');
+ tableRows('sustainRows',db.sustainability,['dimension','indicador','valor','unidad','periodo'],'sustainability');
+ document.getElementById('statQuality').textContent=db.quality.length;document.getElementById('statProjects').textContent=db.projects.length;document.getElementById('statChanges').textContent=db.changes.length;document.getElementById('statKpis').textContent=db.sustainability.length;
+ const recent=[...db.quality.map(x=>({t:'Calidad',d:x.descripcion||x.area})),...db.projects.map(x=>({t:'Mejora',d:x.nombre})),...db.changes.map(x=>({t:'Cambio',d:x.cambio}))].slice(0,6);
+ document.getElementById('recent').innerHTML=recent.length?recent.map(x=>'<p><span class="pill">'+esc(x.t)+'</span> '+esc(x.d)+'</p>').join(''):'Todavía no hay registros.';
+ document.getElementById('reportSummary').innerHTML='<p>Incidencias de calidad: <b>'+db.quality.length+'</b></p><p>Proyectos de mejora: <b>'+db.projects.length+'</b></p><p>Solicitudes de cambio: <b>'+db.changes.length+'</b></p><p>Indicadores de sostenibilidad: <b>'+db.sustainability.length+'</b></p>';
+}
+document.getElementById('statsForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget),vals=String(f.get('values')).split(/[,\s;]+/).map(Number).filter(Number.isFinite);if(vals.length<2){alert('Introduce al menos dos mediciones válidas.');return}const mean=vals.reduce((a,b)=>a+b,0)/vals.length;const variance=vals.reduce((a,b)=>a+(b-mean)**2,0)/(vals.length-1);const sd=Math.sqrt(variance);const usl=f.get('usl')===''?null:Number(f.get('usl')),lsl=f.get('lsl')===''?null:Number(f.get('lsl'));let extra='';if(usl!==null&&lsl!==null&&usl>lsl&&sd>0){const cp=(usl-lsl)/(6*sd),cpu=(usl-mean)/(3*sd),cpl=(mean-lsl)/(3*sd),cpk=Math.min(cpu,cpl);extra='<p>Cp estimado: <b>'+cp.toFixed(3)+'</b></p><p>Cpk estimado: <b>'+cpk.toFixed(3)+'</b></p>'}document.getElementById('statsResult').innerHTML='<p>Número de mediciones: <b>'+vals.length+'</b></p><p>Media: <b>'+mean.toFixed(4)+'</b></p><p>Desviación estándar muestral: <b>'+sd.toFixed(4)+'</b></p><p>Mínimo: <b>'+Math.min(...vals)+'</b> · Máximo: <b>'+Math.max(...vals)+'</b></p>'+extra});
+function downloadJSON(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='innova-q-respaldo.json';a.click();URL.revokeObjectURL(url)}
+document.getElementById('backupBtn').addEventListener('click',downloadJSON);document.getElementById('downloadBackup').addEventListener('click',downloadJSON);
+document.getElementById('importBackup').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text());if(!obj||typeof obj!=='object')throw Error();db={...emptyDB(),...obj};saveDB();alert('Copia importada correctamente.')}catch(err){alert('No se pudo importar: archivo JSON no válido.')}e.target.value=''});
+document.getElementById('clearData').addEventListener('click',()=>{if(confirm('¿Seguro? Se eliminarán todos los registros locales.')){db=emptyDB();saveDB()}});
+renderAll();
+</script>
+</body></html>
