@@ -274,7 +274,34 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-delete]');
 function renderAll(){
  tableRows('qualityRows',db.quality,['fecha','area','descripcion','severidad','estado'],'quality');
  tableRows('voiceRows',db.voiceCustomer,['fecha','tipoCliente','origen','clasificacion','valoracion','comentario'],'voiceCustomer');
-tableRows('ishikawaRows',db.ishikawa,['problema','categoria','causa'],'ishikawa');
+ tableRows('ishikawaRows',db.ishikawa,['problema','categoria','causa'],'ishikawa');
+ const diagram=document.getElementById('ishikawaDiagram');
+
+if(diagram){
+  const categorias=['Personas','Maquinaria','Materiales','Método','Medio ambiente','Medición'];
+  const posiciones=[[170,75],[400,75],[650,75],[170,330],[400,330],[650,330]];
+
+  const ramas=categorias.map((cat,i)=>{
+    const causas=db.ishikawa.filter(x=>x.categoria===cat);
+    const [x,y]=posiciones[i];
+
+    const lista=causas.length
+      ? causas.slice(0,3).map((c,j)=>
+        '<text x="'+x+'" y="'+(y+23+j*18)+'" font-size="12">'+esc(c.causa)+'</text>'
+      ).join('')
+      : '<text x="'+x+'" y="'+(y+23)+'" font-size="12">Sin causas</text>';
+
+    return '<text x="'+x+'" y="'+y+'" font-size="16" font-weight="bold">'+cat+'</text>'+lista;
+  }).join('');
+
+  diagram.querySelector('svg').innerHTML=
+    '<line x1="70" y1="200" x2="790" y2="200" stroke="currentColor" stroke-width="4"/>'+
+    '<polygon points="790,180 840,200 790,220" fill="currentColor"/>'+
+    '<g fill="none" stroke="#3986c8" stroke-width="3">'+
+    '<path d="M180 200 L260 90 M390 200 L470 90 M600 200 L680 90 M180 200 L260 310 M390 200 L470 310 M600 200 L680 310"/>'+
+    '</g><g fill="currentColor">'+ramas+
+    '<text x="790" y="250" font-size="16">Problema</text></g>';
+} 
  const voiceCount=db.voiceCustomer.length;
 const voiceAnalysis=document.getElementById('voiceAnalysis');
 if(voiceCount){
