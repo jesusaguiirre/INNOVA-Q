@@ -215,6 +215,33 @@ if(voiceCount){
 }else{
   voiceAnalysis.textContent='Todavía no hay opiniones registradas.';
 } 
+ const paretoBody=document.getElementById('voiceParetoRows');
+const paretoSummary=document.getElementById('voiceParetoSummary');
+
+if(paretoBody && paretoSummary){
+  const negativas=db.voiceCustomer.filter(x=>Number(x.valoracion)<=2);
+  const frecuencias={};
+
+  negativas.forEach(x=>{
+    const categoria=x.clasificacion||'Sin clasificación';
+    frecuencias[categoria]=(frecuencias[categoria]||0)+1;
+  });
+
+  const ranking=Object.entries(frecuencias)
+    .sort((a,b)=>b[1]-a[1]);
+
+  if(ranking.length){
+    paretoBody.innerHTML=ranking.map(([categoria,cantidad])=>{
+      const porcentaje=(cantidad/negativas.length*100).toFixed(1);
+      return '<tr><td>'+esc(categoria)+'</td><td>'+cantidad+'</td><td>'+porcentaje+'%</td></tr>';
+    }).join('');
+
+    paretoSummary.textContent='Opiniones con valoración baja: '+negativas.length+'. Categoría más frecuente: '+ranking[0][0]+'.';
+  }else{
+    paretoBody.innerHTML='<tr><td colspan="3">No hay opiniones con valoración baja.</td></tr>';
+    paretoSummary.textContent='El análisis Pareto aparecerá cuando existan opiniones con valoración de 1 o 2.';
+  }
+} 
  tableRows('projectRows',db.projects,['nombre','metodo','responsable','estado'],'projects');
  tableRows('changeRows',db.changes,['cambio','area','responsable','prioridad','estado'],'changes');
  tableRows('sustainRows',db.sustainability,['dimension','indicador','valor','unidad','periodo'],'sustainability');
