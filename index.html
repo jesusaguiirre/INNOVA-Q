@@ -109,6 +109,48 @@
     El análisis aparecerá al registrar opiniones.
   </p>
  </div>
+  <div class="card s12">
+  <h3>Diagrama de Ishikawa</h3>
+  <p class="muted">Identifica y organiza las posibles causas de un problema.</p>
+
+  <form id="ishikawaForm">
+    <div class="form-grid">
+      <div class="field">
+        <label>Problema principal</label>
+        <input name="problema" required placeholder="Ej. Retraso en entregas">
+      </div>
+
+      <div class="field">
+        <label>Categoría de causa</label>
+        <select name="categoria" required>
+          <option value="">Seleccionar</option>
+          <option>Personas</option>
+          <option>Maquinaria</option>
+          <option>Materiales</option>
+          <option>Método</option>
+          <option>Medio ambiente</option>
+          <option>Medición</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <label>Causa identificada</label>
+        <input name="causa" required placeholder="Describe la posible causa">
+      </div>
+    </div>
+    <button class="btn primary" type="submit">Registrar causa</button>
+  </form>
+
+  <h3>Causas identificadas</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Problema</th><th>Categoría</th><th>Causa</th><th></th></tr>
+      </thead>
+      <tbody id="ishikawaRows"></tbody>
+    </table>
+  </div>
+  </div> 
  </div> 
 </section>
 
