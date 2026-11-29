@@ -361,7 +361,73 @@ if(paretoBody && paretoSummary){
  document.getElementById('recent').innerHTML=recent.length?recent.map(x=>'<p><span class="pill">'+esc(x.t)+'</span> '+esc(x.d)+'</p>').join(''):'Todavía no hay registros.';
  document.getElementById('reportSummary').innerHTML='<p>Incidencias de calidad: <b>'+db.quality.length+'</b></p><p>Proyectos de mejora: <b>'+db.projects.length+'</b></p><p>Solicitudes de cambio: <b>'+db.changes.length+'</b></p><p>Indicadores de sostenibilidad: <b>'+db.sustainability.length+'</b></p>'+'<p>Opiniones de voz del cliente: <b>'+db.voiceCustomer.length+'</b></p>';
 }
-document.getElementById('statsForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget),vals=String(f.get('values')).split(/[,\s;]+/).map(Number).filter(Number.isFinite);if(vals.length<2){alert('Introduce al menos dos mediciones válidas.');return}const mean=vals.reduce((a,b)=>a+b,0)/vals.length;const variance=vals.reduce((a,b)=>a+(b-mean)**2,0)/(vals.length-1);const sd=Math.sqrt(variance);const usl=f.get('usl')===''?null:Number(f.get('usl')),lsl=f.get('lsl')===''?null:Number(f.get('lsl'));let extra='';if(usl!==null&&lsl!==null&&usl>lsl&&sd>0){const cp=(usl-lsl)/(6*sd),cpu=(usl-mean)/(3*sd),cpl=(mean-lsl)/(3*sd),cpk=Math.min(cpu,cpl);extra='<p>Cp estimado: <b>'+cp.toFixed(3)+'</b></p><p>Cpk estimado: <b>'+cpk.toFixed(3)+'</b></p>'}document.getElementById('statsResult').innerHTML='<p>Número de mediciones: <b>'+vals.length+'</b></p><p>Media: <b>'+mean.toFixed(4)+'</b></p><p>Desviación estándar muestral: <b>'+sd.toFixed(4)+'</b></p><p>Mínimo: <b>'+Math.min(...vals)+'</b> · Máximo: <b>'+Math.max(...vals)+'</b></p>'+extra});
+document.getElementById('statsForm').addEventListener('submit',e=>{
+  e.preventDefault();
+
+  const f=new FormData(e.currentTarget);
+  const vals=String(f.get('values')).split(/[,\s;]+/).map(Number).filter(Number.isFinite);
+
+  if(vals.length<2){
+    alert('Introduce al menos dos mediciones válidas.');
+    return;
+  }
+
+  const mean=vals.reduce((a,b)=>a+b,0)/vals.length;
+  const variance=vals.reduce((a,b)=>a+(b-mean)**2,0)/(vals.length-1);
+  const sd=Math.sqrt(variance);
+  const usl=f.get('usl')===''?null:Number(f.get('usl'));
+  const lsl=f.get('lsl')===''?null:Number(f.get('lsl'));
+
+  let extra='';
+
+  if(usl!==null&&lsl!==null&&usl>lsl&&sd>0){
+    const cp=(usl-lsl)/(6*sd);
+    const cpu=(usl-mean)/(3*sd);
+    const cpl=(mean-lsl)/(3*sd);
+    const cpk=Math.min(cpu,cpl);
+    extra='<p>Cp estimado: <b>'+cp.toFixed(3)+'</b></p><p>Cpk estimado: <b>'+cpk.toFixed(3)+'</b></p>';
+  }
+
+  document.getElementById('statsResult').innerHTML=
+    '<p>Número de mediciones: <b>'+vals.length+'</b></p>'+
+    '<p>Media: <b>'+mean.toFixed(4)+'</b></p>'+
+    '<p>Desviación estándar muestral: <b>'+sd.toFixed(4)+'</b></p>'+
+    '<p>Mínimo: <b>'+Math.min(...vals)+'</b> · Máximo: <b>'+Math.max(...vals)+'</b></p>'+extra;
+
+  const chart=document.getElementById('histogramChart');
+
+  if(chart){
+    const min=Math.min(...vals);
+    const max=Math.max(...vals);
+    const bins=Math.min(8,Math.max(3,Math.ceil(Math.sqrt(vals.length))));
+    const width=max===min?1:(max-min)/bins;
+    const counts=Array(bins).fill(0);
+
+    vals.forEach(v=>{
+      let i=Math.floor((v-min)/width);
+      if(i>=bins)i=bins-1;
+      counts[i]++;
+    });
+
+    const maxCount=Math.max(...counts,1);
+    const step=520/bins;
+    const barWidth=step*0.7;
+
+    chart.innerHTML='<svg viewBox="0 0 600 300" width="100%" role="img" aria-label="Histograma de mediciones">'+
+      counts.map((n,i)=>{
+        const h=n/maxCount*180;
+        const x=45+i*step;
+        const inicio=min+i*width;
+        const fin=inicio+width;
+        return '<rect x="'+(x+step*0.15)+'" y="'+(220-h)+'" width="'+barWidth+'" height="'+h+'" fill="#3986c8"/>'+
+          '<text x="'+(x+step/2)+'" y="'+(215-h)+'" text-anchor="middle" font-size="12">'+n+'</text>'+
+          '<text x="'+(x+step/2)+'" y="240" text-anchor="middle" font-size="10">'+inicio.toFixed(1)+'-'+fin.toFixed(1)+'</text>';
+      }).join('')+
+      '<line x1="35" y1="220" x2="570" y2="220" stroke="currentColor"/>'+
+      '<text x="300" y="280" text-anchor="middle" font-size="13">Intervalos de medición · Frecuencia</text>'+
+      '</svg>';
+  }
+}); 
 function downloadJSON(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='innova-q-respaldo.json';a.click();URL.revokeObjectURL(url)}
 document.getElementById('backupBtn').addEventListener('click',downloadJSON);document.getElementById('downloadBackup').addEventListener('click',downloadJSON);
 document.getElementById('importBackup').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text());if(!obj||typeof obj!=='object')throw Error();db={...emptyDB(),...obj};saveDB();alert('Copia importada correctamente.')}catch(err){alert('No se pudo importar: archivo JSON no válido.')}e.target.value=''});
