@@ -223,7 +223,7 @@
 <script>
 'use strict';
 const KEY='innovaq_premium_v2';
-const emptyDB=()=>({quality:[],projects:[],changes:[],sustainability:[],voiceCustomer:[]});
+const emptyDB=()=>({quality:[],projects:[],changes:[],sustainability:[],voiceCustomer:[],ishikawa:[]});
 let db=loadDB();
 function loadDB(){try{return {...emptyDB(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return emptyDB()}}
 function saveDB(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
