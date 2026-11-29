@@ -241,12 +241,21 @@ document.getElementById('voiceForm').addEventListener('submit',e=>{
   saveDB();
   alert('Opinión del cliente guardada correctamente.');
 });
+ document.getElementById('ishikawaForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const data=Object.fromEntries(new FormData(e.currentTarget).entries());
+  db.ishikawa.unshift({...data,created:new Date().toISOString()});
+  e.currentTarget.reset();
+  saveDB();
+  alert('Causa de Ishikawa registrada correctamente.');
+}); 
  function tableRows(id,rows,cols,key){const body=document.getElementById(id);body.innerHTML=rows.length?rows.map((r,i)=>'<tr>'+cols.map(c=>'<td>'+esc(r[c]||'—')+'</td>').join('')+'<td><button class="btn danger" data-delete="'+key+'" data-index="'+i+'">Eliminar</button></td></tr>').join(''):'<tr><td colspan="'+(cols.length+1)+'" class="empty">Sin registros todavía.</td></tr>'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(!b)return;const k=b.dataset.delete,i=Number(b.dataset.index);if(confirm('¿Eliminar este registro?')){db[k].splice(i,1);saveDB()}});
 function renderAll(){
  tableRows('qualityRows',db.quality,['fecha','area','descripcion','severidad','estado'],'quality');
  tableRows('voiceRows',db.voiceCustomer,['fecha','tipoCliente','origen','clasificacion','valoracion','comentario'],'voiceCustomer');
-const voiceCount=db.voiceCustomer.length;
+tableRows('ishikawaRows',db.ishikawa,['problema','categoria','causa'],'ishikawa');
+ const voiceCount=db.voiceCustomer.length;
 const voiceAnalysis=document.getElementById('voiceAnalysis');
 if(voiceCount){
   const positives=db.voiceCustomer.filter(x=>Number(x.valoracion)>=4).length;
