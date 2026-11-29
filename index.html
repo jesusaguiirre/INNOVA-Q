@@ -53,6 +53,39 @@
    <div class="field full"><label>Acción / responsable</label><input name="accion" placeholder="Acción correctiva y responsable"></div>
   </div><div class="form-actions"><button class="btn primary">Guardar incidencia</button></div></form></div>
   <div class="card s7"><h3>Registro de incidencias</h3><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Área</th><th>Descripción</th><th>Severidad</th><th>Estado</th><th></th></tr></thead><tbody id="qualityRows"></tbody></table></div></div>
+ <div class="card s12">
+  <h3>Voz del cliente</h3>
+  <p class="muted">Registra y clasifica opiniones de clientes internos y externos para identificar oportunidades de mejora.</p>
+  <form id="voiceForm">
+    <div class="form-grid">
+      <div class="field"><label>Fecha</label><input name="fecha" type="date" required></div>
+      <div class="field"><label>Tipo de cliente</label>
+        <select name="tipoCliente"><option>Externo</option><option>Interno</option></select>
+      </div>
+      <div class="field"><label>Origen de la opinión</label>
+        <select name="origen"><option>Encuesta</option><option>Queja</option><option>Sugerencia</option><option>Entrevista</option><option>Otro</option></select>
+      </div>
+      <div class="field"><label>Clasificación</label>
+        <select name="clasificacion"><option>Producto</option><option>Servicio</option><option>Entrega</option><option>Atención</option><option>Proceso interno</option><option>Otro</option></select>
+      </div>
+      <div class="field"><label>Área relacionada</label><input name="area" placeholder="Producción, ventas, logística..."></div>
+      <div class="field"><label>Valoración (1 a 5)</label>
+        <select name="valoracion"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+      </div>
+      <div class="field full"><label>Comentario del cliente</label><textarea name="comentario" required placeholder="Describe la opinión, queja o sugerencia"></textarea></div>
+      <div class="field full"><label>Acción o seguimiento</label><textarea name="seguimiento" placeholder="Acción propuesta y responsable"></textarea></div>
+    </div>
+    <div class="form-actions"><button class="btn primary">Guardar opinión</button></div>
+  </form>
+</div>
+<div class="card s12">
+  <h3>Registro de voz del cliente</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Fecha</th><th>Cliente</th><th>Origen</th><th>Clasificación</th><th>Valoración</th><th>Comentario</th><th></th></tr></thead>
+    <tbody id="voiceRows"></tbody>
+  </table></div>
+  <p class="muted" id="voiceAnalysis">Todavía no hay opiniones registradas.</p>
+</div>
   <div class="card s12"><h3>Herramientas de análisis</h3><p class="muted">5 porqués: pregunta por qué ocurrió el problema varias veces hasta acercarte a la causa raíz. Ishikawa: organiza causas posibles en personas, métodos, equipos, materiales, medición y entorno.</p></div>
  </div>
 </section>
